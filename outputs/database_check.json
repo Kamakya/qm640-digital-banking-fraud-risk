@@ -1,0 +1,33 @@
+{
+ "rows": 2721,
+ "columns": 284,
+ "unique_caseid": true,
+ "identical_to_csv": true,
+ "sha256": "e51d88f45498dbebce911af6f3157eefbfe98951c19e08542bf2fc0b805fd542",
+ "fraud1_counts": [
+  [
+   "Never",
+   1854
+  ],
+  [
+   "One time",
+   416
+  ],
+  [
+   "Two or three times",
+   215
+  ],
+  [
+   "I'm not sure",
+   179
+  ],
+  [
+   "More than three times",
+   44
+  ],
+  [
+   "SKIPPED ON WEB",
+   13
+  ]
+ ]
+}

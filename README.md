@@ -43,7 +43,10 @@ qm640-digital-banking-fraud-risk/
 │   ├── 04_models.py          RQ1-RQ3 logistic regressions, RQ4 classifiers and risk segments
 │   ├── 05_sensitivity.py     RQ4 check without account alerts
 │   ├── 06_rq4_features.py    RQ4 with expanded input variables (mentor feedback)
-│   └── 07_rq4_errors.py      RQ4 precision/recall trade-off and false positive / false negative examples
+│   ├── 07_rq4_errors.py      RQ4 precision/recall trade-off and false positive / false negative examples
+│   ├── features.py           shared feature rules for the final model (strict expanded set)
+│   ├── 08_final_model.py     final RQ4 model: L1 logistic regression, calibration, fairness, risk segments
+│   └── 09_score_customers.py deployment demo: scores customers into risk segments with recommended actions
 ├── notebooks/
 │   └── QM640_Fraud_Risk_Analysis.ipynb   the full analysis, step by step, with outputs
 └── outputs/                  result tables and figures
@@ -67,6 +70,7 @@ python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
+python src/00_build_database.py  # loads the CSV into data/nafbs.sqlite and verifies the load
 python src/01_sample_size.py     # prints every sample-size input and result
 python src/02_descriptives.py    # sample profile and outcome chart
 python src/03_cleaning_eda.py    # cleaning log + EDA figures to outputs/, data/processed/nafbs_analysis.csv
@@ -74,6 +78,11 @@ python src/04_models.py          # model results (outputs/models.json) and figur
 python src/05_sensitivity.py     # outputs/sensitivity.json
 python src/06_rq4_features.py    # outputs/rq4_features.json, about 5 minutes
 python src/07_rq4_errors.py      # outputs/rq4_errors.json, fig_pr_tradeoff.png, fig_score_overlap.png
+python src/08_final_model.py     # outputs/final_model.json, final_model.joblib, fig_final_model.png
+python src/09_score_customers.py # outputs/scored_customers_demo.csv (or: <input.csv> <output.csv>)
+python src/10_tuning_importance.py   # grid-search detail and permutation importance (outputs/tuning_importance.json)
+python src/11_train_test_evaluation.py  # training vs. test metrics, ROC curves, confusion matrix (fig_roc_cm.png)
+python src/12_final_model_errors.py     # error analysis and example respondents of the final model (outputs/final_model_errors.json)
 ```
 
 ## Key derivation rules (`src/prep.py`)
